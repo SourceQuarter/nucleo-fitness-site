@@ -79,10 +79,6 @@
 </nav>
 
 <div class="hero" id="hero">
-  <!-- Video de fondo: poner el archivo en assets/hero.mp4 -->
-  <video autoplay muted loop playsinline poster="assets/hero-poster.jpg">
-    <source src="assets/hero.mp4" type="video/mp4">
-  </video>
   <div class="content">
     <div class="tag">Escazú · Costa Rica</div>
     <h1 class="display">Entrená<br>sin excusas</h1>
@@ -170,6 +166,17 @@
   var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var computed = { plans: 'planes', schedule: 'horarios', contact: 'contacto' };
 
+  /* The hero's background is a picture or a video chosen in MemberCamp (Plantilla). None means the gradient only. */
+  function setHeroBackground(bg) {
+    var hero = document.getElementById('hero');
+    hero.querySelectorAll('video, .hero-img').forEach(function (el) { el.remove(); });
+    if (!bg || !bg.url) return;
+    var el = bg.kind === 'video'
+      ? '<video autoplay muted loop playsinline src="' + esc(bg.url) + '"></video>'
+      : '<img class="hero-img" alt="" src="' + esc(bg.url) + '">';
+    hero.insertAdjacentHTML('afterbegin', el);
+  }
+
   function render(d) {
     var main = document.getElementById('site');
     var nodes = {};
@@ -183,6 +190,7 @@
           heroDone = true;
           document.querySelector('#hero h1').textContent = (s.title || '').replace(/\s+/g, ' ');
           document.getElementById('hero-text').textContent = s.text || '';
+          setHeroBackground(s.background);
           return;
         }
         main.insertAdjacentHTML('beforeend', '<section id="' + esc(s.id) + '"><h2 class="display">' + esc(s.title) + '</h2><p class="lead">' + esc(s.text) + '</p></section>');
