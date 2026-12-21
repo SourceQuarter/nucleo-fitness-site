@@ -1,12 +1,16 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-21T00:54:08.183Z",
+  "publishedAt": "2026-12-21T11:55:05.219Z",
   "sections": [
     {
       "id": "hero",
       "kind": "heading",
       "title": "Entrená sin excusas!2",
-      "text": "Fuerza, acondicionamiento y clases grupales con coaches que te acompañan en cada sesión."
+      "text": "Fuerza, acondicionamiento y clases grupales con coaches que te acompañan en cada sesión.",
+      "background": {
+        "url": "assets/media/01a29874-22d1-701a-8885-b1d9be547c2d.mp4",
+        "kind": "video"
+      }
     },
     {
       "id": "services",
