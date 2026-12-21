@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-21T20:20:53.273Z",
+  "publishedAt": "2026-12-21T20:24:55.340Z",
   "sections": [
     {
       "id": "hero",
@@ -12,7 +12,12 @@
       "id": "services",
       "kind": "serviceCards",
       "title": "Nuestros servicios",
-      "format": "cards"
+      "format": "cards",
+      "collection": {
+        "id": "01a29a46-4f86-7037-9a16-ff5ca0102aad",
+        "name": "tmp",
+        "entries": []
+      }
     },
     {
       "id": "approach",
