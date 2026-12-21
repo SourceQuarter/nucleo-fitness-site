@@ -154,13 +154,27 @@
 
 <script>
 /*
- * Renders the page from the business's site data (MemberCamp publishes it to data/): site.preview.json on the github.io
- * address (or with ?preview), site.json on the final domain. If the file is missing, the sections above stay as the demo.
+ * Renders the page from the business's site data (MemberCamp publishes it to data/). data/addresses.json lists each address
+ * with the target it shows (draft or live); this address picks its file. ?preview forces the draft. Without a match, a
+ * github.io address shows the draft and any other address shows the live site. If the file is missing, the demo stays.
  * Computed sections (plans, schedule, contact) are built from their data items; a section with no items is left out.
  */
 (function () {
-  var preview = location.hostname.endsWith('github.io') || new URLSearchParams(location.search).has('preview');
-  var file = preview ? 'data/site.preview.json' : 'data/site.json';
+  var params = new URLSearchParams(location.search);
+  var here = location.hostname + location.pathname.replace(/\/?(index\.html)?$/, '/');
+  var fileFor = function (target) { return target === 'live' ? 'data/site.json' : 'data/site.preview.json'; };
+  var chooseFile = function (map) {
+    if (params.has('preview')) return 'data/site.preview.json';
+    var hit = null;
+    (Array.isArray(map) ? map : []).forEach(function (e) {
+      if (hit || !e || !e.address) return;
+      var a = String(e.address).replace(/^https?:\/\//i, '');
+      if (a.indexOf('/') === -1) a += '/';
+      if (a.replace(/\/?$/, '/') === here) hit = e;
+    });
+    if (hit) return fileFor(hit.target);
+    return location.hostname.endsWith('github.io') ? 'data/site.preview.json' : 'data/site.json';
+  };
   var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
   var digits = function (v) { return String(v == null ? '' : v).replace(/\D/g, ''); };
@@ -248,7 +262,10 @@
     }).join('') + '<li><a href="https://nucleo-fitness.membercamp.com/">Ingreso de socios</a></li>';
   }
 
-  fetch(file, { cache: 'no-cache' })
+  fetch('data/addresses.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .catch(function () { return null; })
+    .then(function (map) { return fetch(chooseFile(map), { cache: 'no-cache' }); })
     .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
     .then(function (d) { if (d && Array.isArray(d.sections)) render(d); })
     .catch(function () { /* no data yet: the demo sections stay */ });
