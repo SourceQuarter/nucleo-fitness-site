@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-21T21:53:40.282Z",
+  "publishedAt": "2026-12-21T22:03:02.665Z",
   "sections": [
     {
       "id": "hero",
@@ -35,6 +35,28 @@
             "id": "01a295f7-71d8-7068-872c-9cbb40872da8",
             "title": "Sesiones personales",
             "text": "Sesiones uno a uno con un coach, incluidas en el pack de 4 sesiones."
+          }
+        ]
+      }
+    },
+    {
+      "id": "01a29a9d-5b9a-7042-8ba6-7fb05988cfaf",
+      "kind": "serviceCards",
+      "title": "Coaches",
+      "format": "cards",
+      "collection": {
+        "id": "01a29a9c-fef4-7070-8c1d-12085ad007d9",
+        "name": "Coaches",
+        "entries": [
+          {
+            "id": "01a29a9f-2fcc-7079-8851-5847a76b245d",
+            "title": "Coach Ana",
+            "text": "Fuerza y técnica"
+          },
+          {
+            "id": "01a29a9f-615e-704a-a2c1-9e411064bca7",
+            "title": "Coach Diego",
+            "text": "Funcional y Hyrox"
           }
         ]
       }
