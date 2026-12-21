@@ -233,6 +233,7 @@
         return;
       }
       var entries = (s.collection && s.collection.entries) || [];
+      if (!entries.length) return; // a collection with no entries yet is left out
       var rows = s.format === 'rows';
       var cells = entries.map(function (e) {
         var img = e.image ? '<img src="' + esc(e.image) + '" alt="' + esc(e.title) + '">' : '';
