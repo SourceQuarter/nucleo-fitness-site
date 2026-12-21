@@ -1,34 +1,38 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-21T20:28:12.144Z",
+  "publishedAt": "2026-12-21T21:53:40.282Z",
   "sections": [
     {
       "id": "hero",
       "kind": "heading",
-      "title": "Ganá fuerza!",
-      "text": "Entrenamiento de fuerza, híbrido y desarrollo muscular."
+      "title": "Entrená sin excusas!2",
+      "text": "Fuerza, acondicionamiento y clases grupales con coaches que te acompañan en cada sesión.",
+      "background": {
+        "url": "assets/media/01a29874-22d1-701a-8885-b1d9be547c2d.mp4",
+        "kind": "video"
+      }
     },
     {
       "id": "services",
       "kind": "serviceCards",
-      "title": "Nuestros servicios",
+      "title": "Clases",
       "format": "cards",
       "collection": {
-        "id": "01a29a3a-084b-705a-8df0-121c54c01487",
+        "id": "01a295f5-9ce5-7008-b3d2-b2402a7db41d",
         "name": "Servicios",
         "entries": [
           {
-            "id": "01a29a3a-67cc-7055-9fd8-169ac76c3c26",
+            "id": "01a295f6-203e-7076-9ed7-20750d2ddf1a",
             "title": "Functional Training",
             "text": "Circuitos de alta intensidad para mejorar resistencia y movilidad."
           },
           {
-            "id": "01a29a3a-acd6-706b-895e-b15486b70cf2",
+            "id": "01a295f6-9f1f-704b-89bb-1fe0f5085774",
             "title": "Open gym",
             "text": "Entrenamiento libre en sala, con horarios fijos cada día."
           },
           {
-            "id": "01a29a3a-ead0-707c-bab4-3a5a1914c6b8",
+            "id": "01a295f7-71d8-7068-872c-9cbb40872da8",
             "title": "Sesiones personales",
             "text": "Sesiones uno a uno con un coach, incluidas en el pack de 4 sesiones."
           }
@@ -36,25 +40,333 @@
       }
     },
     {
-      "id": "approach",
-      "kind": "featureRows",
-      "title": "Nuestro enfoque de entrenamiento",
-      "format": "rows"
-    },
-    {
       "id": "plans",
       "kind": "plans",
-      "title": "Planes"
+      "title": "Planes",
+      "plans": [
+        {
+          "id": "01a25d0b-4f88-7016-83ac-bda8e9e2938c",
+          "name": "Open gym 3 por semana",
+          "price": "₡15 000",
+          "length": "/mes"
+        }
+      ]
     },
     {
       "id": "schedule",
       "kind": "schedule",
-      "title": "Horarios"
+      "title": "Horarios",
+      "schedule": [
+        {
+          "id": "01a25d0b-4f88-7020-953d-0a0624d3d6fb",
+          "weekday": 1,
+          "start": "06:00",
+          "className": "Functional Training",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a2961d-39be-703e-bb40-6327b6791ca3",
+          "weekday": 1,
+          "start": "07:15",
+          "className": "Functional Training",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f89-701f-bfe4-7216412d1fa7",
+          "weekday": 1,
+          "start": "11:30",
+          "className": "Open gym",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f89-7020-a4c2-2d1324bea38e",
+          "weekday": 1,
+          "start": "13:00",
+          "className": "Open gym",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f8a-7079-aa82-b076b11f28c4",
+          "weekday": 1,
+          "start": "14:30",
+          "className": "Open gym",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f88-7022-913f-8cd77ee80dfa",
+          "weekday": 1,
+          "start": "17:30",
+          "className": "Functional Training",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f89-700d-ba0e-91e9a164ec3f",
+          "weekday": 1,
+          "start": "18:45",
+          "className": "Functional Training",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f89-700e-91a4-03cc49734195",
+          "weekday": 2,
+          "start": "06:00",
+          "className": "Functional Training",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f89-700f-9d47-bd579f64fb0c",
+          "weekday": 2,
+          "start": "07:15",
+          "className": "Functional Training",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f8a-707a-8917-3bcf6a2f36ee",
+          "weekday": 2,
+          "start": "11:30",
+          "className": "Open gym",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f8a-707b-87d3-62802f10f95a",
+          "weekday": 2,
+          "start": "13:00",
+          "className": "Open gym",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f8a-707c-accc-e6f5837ee432",
+          "weekday": 2,
+          "start": "14:30",
+          "className": "Open gym",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f89-7010-99b3-ea5583ba6918",
+          "weekday": 2,
+          "start": "17:30",
+          "className": "Functional Training",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f89-7011-a797-b76b156bbcc9",
+          "weekday": 2,
+          "start": "18:45",
+          "className": "Functional Training",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f89-7012-8f04-7f9203676623",
+          "weekday": 3,
+          "start": "06:00",
+          "className": "Functional Training",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f89-7013-9629-23058fdc3fe8",
+          "weekday": 3,
+          "start": "07:15",
+          "className": "Functional Training",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f8a-707d-a194-c6fd723ab4e2",
+          "weekday": 3,
+          "start": "11:30",
+          "className": "Open gym",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f8a-707e-80c5-a9419263ac0d",
+          "weekday": 3,
+          "start": "13:00",
+          "className": "Open gym",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f8a-707f-a25c-860039826064",
+          "weekday": 3,
+          "start": "14:30",
+          "className": "Open gym",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f89-7014-afea-8a109de2046c",
+          "weekday": 3,
+          "start": "17:30",
+          "className": "Functional Training",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f89-7015-a9ff-bf8bfc74e6b8",
+          "weekday": 3,
+          "start": "18:45",
+          "className": "Functional Training",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f89-7016-9903-3c302c63e75b",
+          "weekday": 4,
+          "start": "06:00",
+          "className": "Functional Training",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f89-7017-b2b5-1250cdc47940",
+          "weekday": 4,
+          "start": "07:15",
+          "className": "Functional Training",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f8a-7080-a5a7-3d06bad3f850",
+          "weekday": 4,
+          "start": "11:30",
+          "className": "Open gym",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f8a-7081-9a08-0a21f680d257",
+          "weekday": 4,
+          "start": "13:00",
+          "className": "Open gym",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f8a-7082-b74a-38b331d70031",
+          "weekday": 4,
+          "start": "14:30",
+          "className": "Open gym",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f89-7018-be1e-967f61d3f36e",
+          "weekday": 4,
+          "start": "17:30",
+          "className": "Functional Training",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f89-7019-b179-2254285184f7",
+          "weekday": 4,
+          "start": "18:45",
+          "className": "Functional Training",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f89-701a-a632-44cd24386103",
+          "weekday": 5,
+          "start": "06:00",
+          "className": "Functional Training",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f89-701b-93f0-345b2a3fefc8",
+          "weekday": 5,
+          "start": "07:15",
+          "className": "Functional Training",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f8a-7083-9d31-bded9a26fd83",
+          "weekday": 5,
+          "start": "11:30",
+          "className": "Open gym",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f8a-7084-a7f7-a7ae4c893474",
+          "weekday": 5,
+          "start": "13:00",
+          "className": "Open gym",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f8a-7085-af47-4cbd300e2bde",
+          "weekday": 5,
+          "start": "14:30",
+          "className": "Open gym",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f89-701c-a246-707d3c9da94e",
+          "weekday": 5,
+          "start": "17:30",
+          "className": "Functional Training",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f89-701d-a40a-f3b06036790c",
+          "weekday": 5,
+          "start": "18:45",
+          "className": "Functional Training",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f89-701e-9615-2ec7719ecad3",
+          "weekday": 6,
+          "start": "08:00",
+          "className": "Functional Training",
+          "durationMin": 60,
+          "room": ""
+        },
+        {
+          "id": "01a25d0b-4f8a-7086-bae9-30224c0908b8",
+          "weekday": 6,
+          "start": "11:00",
+          "className": "Open gym",
+          "durationMin": 60,
+          "room": ""
+        }
+      ]
     },
     {
       "id": "contact",
       "kind": "contact",
-      "title": "Contacto"
+      "title": "Contacto",
+      "contact": {
+        "phone": "2222-0303",
+        "whatsapp": "8888-0303",
+        "email": "hola@nucleofitness.example.com",
+        "address": "Escazú, centro comercial frente al parque, local 12",
+        "hours": "Lunes a viernes 6:00–20:00\nSábado 8:00–12:00\nDomingo cerrado",
+        "instagram": "@nucleofitness"
+      }
     }
   ]
 }
