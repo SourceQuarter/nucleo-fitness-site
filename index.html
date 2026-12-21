@@ -53,7 +53,14 @@
   .cta-bar { position:fixed; left:0; right:0; bottom:0; background:var(--y); color:var(--k); text-align:center; padding:16px; z-index:10; }
   .cta-bar a { color:var(--k); font-family:"Bungee", sans-serif; font-size:18px; text-decoration:none; border:3px solid var(--k); padding:10px 22px; display:inline-block; }
   footer { text-align:center; color:var(--muted); font-size:13px; padding:40px 16px; border-top:1px solid var(--line); }
-  @media (max-width:700px) { nav ul { display:none; } }
+  .cell img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; margin-bottom:18px; }
+  .rows { display:grid; gap:28px; }
+  .row { display:grid; grid-template-columns:minmax(0,260px) minmax(0,1fr); gap:24px; align-items:center; border-bottom:1px solid var(--line); padding-bottom:28px; }
+  .row img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+  .row h3 { font-family:"Bungee", sans-serif; font-weight:400; color:var(--y); margin:0 0 10px; font-size:22px; }
+  .row p { margin:0; color:#bdbdb8; line-height:1.5; font-size:15px; white-space:pre-line; }
+  .lead { color:#d8d8d4; font-size:17px; line-height:1.6; max-width:680px; white-space:pre-line; margin:0; }
+  @media (max-width:700px) { nav ul { display:none; } .row { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
@@ -62,7 +69,7 @@
 
 <nav>
   <div class="logo display">Núcleo Fitness</div>
-  <ul>
+  <ul id="nav-links">
     <li><a href="#clases">Clases</a></li>
     <li><a href="#planes">Planes</a></li>
     <li><a href="#horarios">Horarios</a></li>
@@ -71,7 +78,7 @@
   </ul>
 </nav>
 
-<div class="hero">
+<div class="hero" id="hero">
   <!-- Video de fondo: poner el archivo en assets/hero.mp4 -->
   <video autoplay muted loop playsinline poster="assets/hero-poster.jpg">
     <source src="assets/hero.mp4" type="video/mp4">
@@ -79,10 +86,12 @@
   <div class="content">
     <div class="tag">Escazú · Costa Rica</div>
     <h1 class="display">Entrená<br>sin excusas</h1>
-    <p>Fuerza, acondicionamiento y clases grupales con coaches que te acompañan en cada sesión.</p>
+    <p id="hero-text">Fuerza, acondicionamiento y clases grupales con coaches que te acompañan en cada sesión.</p>
     <a class="btn" href="https://nucleo-fitness.membercamp.com/">Únete ahora</a>
   </div>
 </div>
+
+<main id="site">
 
 <div class="strip">
   <div>+350 miembros</div>
@@ -143,9 +152,72 @@
   Lunes a viernes 06:00 a 20:00 · Sábados 08:00 a 12:00 · Domingos cerrado</p>
 </section>
 
+</main>
+
 <div class="cta-bar"><a href="https://nucleo-fitness.membercamp.com/">Únete ahora</a></div>
 
 <footer>Núcleo Fitness · Página de demostración</footer>
+
+<script>
+/*
+ * Renders the page from the business's site data (MemberCamp publishes it to data/): site.preview.json on the github.io
+ * address (or with ?preview), site.json on the final domain. If the file is missing, the sections above stay as the demo.
+ * Computed sections (plans, schedule, contact) keep the HTML above; the data gives their titles and order.
+ */
+(function () {
+  var preview = location.hostname.endsWith('github.io') || new URLSearchParams(location.search).has('preview');
+  var file = preview ? 'data/site.preview.json' : 'data/site.json';
+  var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var computed = { plans: 'planes', schedule: 'horarios', contact: 'contacto' };
+
+  function render(d) {
+    var main = document.getElementById('site');
+    var nodes = {};
+    Object.keys(computed).forEach(function (k) { nodes[k] = document.getElementById(computed[k]); });
+    var nav = [];
+    var heroDone = false;
+    main.innerHTML = '';
+    d.sections.forEach(function (s) {
+      if (s.kind === 'heading') {
+        if (!heroDone) {
+          heroDone = true;
+          document.querySelector('#hero h1').textContent = (s.title || '').replace(/\s+/g, ' ');
+          document.getElementById('hero-text').textContent = s.text || '';
+          return;
+        }
+        main.insertAdjacentHTML('beforeend', '<section id="' + esc(s.id) + '"><h2 class="display">' + esc(s.title) + '</h2><p class="lead">' + esc(s.text) + '</p></section>');
+        nav.push([s.id, s.title]);
+        return;
+      }
+      if (nodes[s.kind]) {
+        var node = nodes[s.kind];
+        var h2 = node.querySelector('h2');
+        if (h2 && s.title) h2.textContent = s.title;
+        main.appendChild(node);
+        nav.push([node.id, s.title || h2.textContent]);
+        return;
+      }
+      var entries = (s.collection && s.collection.entries) || [];
+      var rows = s.format === 'rows';
+      var cells = entries.map(function (e) {
+        var img = e.image ? '<img src="' + esc(e.image) + '" alt="' + esc(e.title) + '">' : '';
+        if (rows) return '<div class="row">' + img + '<div><h3>' + esc(e.title) + '</h3><p>' + esc(e.text) + '</p></div></div>';
+        return '<div class="cell">' + img + '<h3>' + esc(e.title) + '</h3><p>' + esc(e.text) + '</p></div>';
+      }).join('');
+      main.insertAdjacentHTML('beforeend', '<section id="' + esc(s.id) + '"><h2 class="display">' + esc(s.title) + '</h2><div class="' + (rows ? 'rows' : 'grid') + '">' + cells + '</div></section>');
+      nav.push([s.id, s.title]);
+    });
+    document.getElementById('nav-links').innerHTML = nav.map(function (n) {
+      return '<li><a href="#' + esc(n[0]) + '">' + esc(n[1]) + '</a></li>';
+    }).join('') + '<li><a href="https://nucleo-fitness.membercamp.com/">Ingreso de socios</a></li>';
+  }
+
+  fetch(file, { cache: 'no-cache' })
+    .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+    .then(function (d) { if (d && Array.isArray(d.sections)) render(d); })
+    .catch(function () { /* no data yet: the demo sections stay */ });
+})();
+</script>
 
 </body>
 </html>
