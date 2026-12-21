@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Núcleo Fitness</title>
-<meta name="description" content="Página de demostración de un gimnasio ficticio llamado Núcleo Fitness en Costa Rica.">
+<meta name="description" content="Núcleo Fitness, gimnasio en Escazú, Costa Rica.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -64,8 +64,6 @@
 </style>
 </head>
 <body>
-
-<div class="demo"><strong>Página de demostración.</strong> Núcleo Fitness es un gimnasio ficticio. Planes, horarios y contacto son de ejemplo.</div>
 
 <nav>
   <div class="logo display">Núcleo Fitness</div>
@@ -152,19 +150,50 @@
 
 <div class="cta-bar"><a href="https://nucleo-fitness.membercamp.com/">Únete ahora</a></div>
 
-<footer>Núcleo Fitness · Página de demostración</footer>
+<footer>Núcleo Fitness</footer>
 
 <script>
 /*
  * Renders the page from the business's site data (MemberCamp publishes it to data/): site.preview.json on the github.io
  * address (or with ?preview), site.json on the final domain. If the file is missing, the sections above stay as the demo.
- * Computed sections (plans, schedule, contact) keep the HTML above; the data gives their titles and order.
+ * Computed sections (plans, schedule, contact) are built from their data items; a section with no items is left out.
  */
 (function () {
   var preview = location.hostname.endsWith('github.io') || new URLSearchParams(location.search).has('preview');
   var file = preview ? 'data/site.preview.json' : 'data/site.json';
   var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var computed = { plans: 'planes', schedule: 'horarios', contact: 'contacto' };
+  var DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+  var digits = function (v) { return String(v == null ? '' : v).replace(/\D/g, ''); };
+
+  /* The public Planes, Horarios and Contacto sections, built from the data. A section with no data is left out. */
+  function computedBlock(s) {
+    var title = esc(s.title || '');
+    if (s.kind === 'plans') {
+      var plans = s.plans || [];
+      if (!plans.length) return null;
+      return { id: 'planes', html: '<section id="planes"><h2 class="display">' + title + '</h2><div class="plans">' + plans.map(function (p) {
+        return '<div class="plan"><h3>' + esc(p.name) + '</h3><div class="price">' + esc(p.price) + '<small> ' + esc(p.length) + '</small></div></div>';
+      }).join('') + '</div></section>' };
+    }
+    if (s.kind === 'schedule') {
+      var slots = s.schedule || [];
+      if (!slots.length) return null;
+      return { id: 'horarios', html: '<section id="horarios"><h2 class="display">' + title + '</h2><table><tr><th>Día</th><th>Hora</th><th>Clase</th><th>Sala</th></tr>' + slots.map(function (x) {
+        return '<tr><td>' + esc(DAYS[x.weekday - 1] || '') + '</td><td>' + esc(x.start) + '</td><td>' + esc(x.className) + '</td><td>' + esc(x.room) + '</td></tr>';
+      }).join('') + '</table></section>' };
+    }
+    var c = s.contact || {};
+    var lines = [];
+    if (c.address) lines.push(esc(c.address));
+    if (c.phone) lines.push('Teléfono: ' + esc(c.phone));
+    if (c.whatsapp) lines.push('WhatsApp: <a href="https://wa.me/' + esc(digits(c.whatsapp)) + '">' + esc(c.whatsapp) + '</a>');
+    if (c.email) lines.push('<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a>');
+    if (c.hours) lines.push(esc(c.hours));
+    if (c.instagram) lines.push('Instagram: ' + esc(c.instagram));
+    if (c.facebook) lines.push('Facebook: ' + esc(c.facebook));
+    if (!lines.length) return null;
+    return { id: 'contacto', html: '<section id="contacto" class="contact"><h2 class="display">' + title + '</h2><p>' + lines.join('<br>') + '</p></section>' };
+  }
 
   /* The hero's background is a picture or a video chosen in MemberCamp (Plantilla). None means the gradient only. */
   function setHeroBackground(bg) {
@@ -179,8 +208,6 @@
 
   function render(d) {
     var main = document.getElementById('site');
-    var nodes = {};
-    Object.keys(computed).forEach(function (k) { nodes[k] = document.getElementById(computed[k]); });
     var nav = [];
     var heroDone = false;
     main.innerHTML = '';
@@ -197,12 +224,12 @@
         nav.push([s.id, s.title]);
         return;
       }
-      if (nodes[s.kind]) {
-        var node = nodes[s.kind];
-        var h2 = node.querySelector('h2');
-        if (h2 && s.title) h2.textContent = s.title;
-        main.appendChild(node);
-        nav.push([node.id, s.title || h2.textContent]);
+      if (s.kind === 'plans' || s.kind === 'schedule' || s.kind === 'contact') {
+        var block = computedBlock(s);
+        if (block) {
+          main.insertAdjacentHTML('beforeend', block.html);
+          nav.push([block.id, s.title]);
+        }
         return;
       }
       var entries = (s.collection && s.collection.entries) || [];
