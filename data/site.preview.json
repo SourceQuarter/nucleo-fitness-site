@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-21T20:24:55.340Z",
+  "publishedAt": "2026-12-21T20:28:12.144Z",
   "sections": [
     {
       "id": "hero",
@@ -14,9 +14,25 @@
       "title": "Nuestros servicios",
       "format": "cards",
       "collection": {
-        "id": "01a29a46-4f86-7037-9a16-ff5ca0102aad",
-        "name": "tmp",
-        "entries": []
+        "id": "01a29a3a-084b-705a-8df0-121c54c01487",
+        "name": "Servicios",
+        "entries": [
+          {
+            "id": "01a29a3a-67cc-7055-9fd8-169ac76c3c26",
+            "title": "Functional Training",
+            "text": "Circuitos de alta intensidad para mejorar resistencia y movilidad."
+          },
+          {
+            "id": "01a29a3a-acd6-706b-895e-b15486b70cf2",
+            "title": "Open gym",
+            "text": "Entrenamiento libre en sala, con horarios fijos cada día."
+          },
+          {
+            "id": "01a29a3a-ead0-707c-bab4-3a5a1914c6b8",
+            "title": "Sesiones personales",
+            "text": "Sesiones uno a uno con un coach, incluidas en el pack de 4 sesiones."
+          }
+        ]
       }
     },
     {
