@@ -1,43 +1,24 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-21T11:55:05.219Z",
+  "publishedAt": "2026-12-21T20:07:54.675Z",
   "sections": [
     {
       "id": "hero",
       "kind": "heading",
-      "title": "Entrená sin excusas!2",
-      "text": "Fuerza, acondicionamiento y clases grupales con coaches que te acompañan en cada sesión.",
-      "background": {
-        "url": "assets/media/01a29874-22d1-701a-8885-b1d9be547c2d.mp4",
-        "kind": "video"
-      }
+      "title": "Ganá fuerza!",
+      "text": "Entrenamiento de fuerza, híbrido y desarrollo muscular."
     },
     {
       "id": "services",
       "kind": "serviceCards",
-      "title": "Clases",
-      "format": "cards",
-      "collection": {
-        "id": "01a295f5-9ce5-7008-b3d2-b2402a7db41d",
-        "name": "Servicios",
-        "entries": [
-          {
-            "id": "01a295f6-203e-7076-9ed7-20750d2ddf1a",
-            "title": "Functional Training",
-            "text": "Circuitos de alta intensidad para mejorar resistencia y movilidad."
-          },
-          {
-            "id": "01a295f6-9f1f-704b-89bb-1fe0f5085774",
-            "title": "Open gym",
-            "text": "Entrenamiento libre en sala, con horarios fijos cada día."
-          },
-          {
-            "id": "01a295f7-71d8-7068-872c-9cbb40872da8",
-            "title": "Sesiones personales",
-            "text": "Sesiones uno a uno con un coach, incluidas en el pack de 4 sesiones."
-          }
-        ]
-      }
+      "title": "Nuestros servicios",
+      "format": "cards"
+    },
+    {
+      "id": "approach",
+      "kind": "featureRows",
+      "title": "Nuestro enfoque de entrenamiento",
+      "format": "rows"
     },
     {
       "id": "plans",
