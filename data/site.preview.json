@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-22T02:51:00.491Z",
+  "publishedAt": "2026-12-22T03:06:54.716Z",
   "sections": [
     {
       "id": "hero",
@@ -437,6 +437,7 @@
           "title": "Cómo empezar a entrenar",
           "date": "2026-12-18",
           "text": "Algunas ideas para dar tus primeros pasos con seguridad.",
+          "image": "assets/media/01a29bb4-a053-7035-a760-3597272b01c3.jpg",
           "body": [
             {
               "kind": "p",
@@ -477,6 +478,7 @@
           "title": "Consejos para tus primeras semanas",
           "date": "2026-12-10",
           "text": "Cosas simples que ayudan a mantener la constancia en tus primeras semanas.",
+          "image": "assets/media/01a29bb5-23a1-7058-bed6-026037a1aa35.jpg",
           "body": [
             {
               "kind": "p",
