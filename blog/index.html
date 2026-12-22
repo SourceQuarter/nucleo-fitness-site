@@ -7,7 +7,7 @@
 <meta name="description" content="Novedades de Núcleo Fitness, gimnasio en Escazú, Costa Rica.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/site.css?v=3">
 </head>
 <body>
 
@@ -17,10 +17,12 @@
 </nav>
 
 <main class="blog-main">
-  <h1 class="display" id="page-title"></h1>
+  <h2 class="display" id="page-title"></h2>
   <div class="grid" id="posts"></div>
   <p class="lead" id="empty" hidden>Todavía no hay entradas publicadas.</p>
 </main>
+
+<div class="cta-bar"><a href="https://nucleo-fitness.membercamp.com/">Únete ahora</a></div>
 
 <footer>Núcleo Fitness</footer>
 
@@ -37,11 +39,7 @@
     if (!page) return;
     document.title = page.title + ' | Núcleo Fitness';
     document.getElementById('page-title').textContent = page.title;
-    document.getElementById('nav-links').innerHTML = [['', 'Inicio']].concat((d.pages || []).map(function (p) {
-      return [p.slug.replace(/^\//, '') + '/', p.title];
-    })).map(function (n) {
-      return '<li><a href="' + NS.esc(NS.base + n[0]) + '">' + NS.esc(n[1]) + '</a></li>';
-    }).join('') + '<li><a href="https://nucleo-fitness.membercamp.com/">Ingreso de socios</a></li>';
+    document.getElementById('nav-links').innerHTML = NS.menu(d, NS.base);
     var posts = page.posts || [];
     if (!posts.length) { document.getElementById('empty').hidden = false; return; }
     document.getElementById('posts').innerHTML = posts.map(function (p) {
