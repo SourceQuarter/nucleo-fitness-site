@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-22T22:04:33.140Z",
+  "publishedAt": "2026-12-22T22:27:29.019Z",
   "sections": [
     {
       "id": "01a29e07-5338-7028-89f8-43a1e03a849c",
@@ -8,8 +8,8 @@
       "title": "Ganá fuerza!",
       "text": "Entrenamiento de fuerza, híbrido y desarrollo muscular.",
       "background": {
-        "url": "assets/media/01a29bb4-a053-7035-a760-3597272b01c3.jpg",
-        "kind": "picture"
+        "url": "assets/media/01a29fdb-f570-705b-846c-b9d466a1d884.mp4",
+        "kind": "video"
       }
     },
     {
