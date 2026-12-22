@@ -4,7 +4,7 @@
   body { margin:0; font-family:"Inter", system-ui, sans-serif; background:var(--k); color:var(--w); padding-bottom:64px; }
   .demo { background:#fff3cd; color:#5c4300; text-align:center; font-size:13px; padding:8px 16px; }
   .display { font-family:"Bungee", "Impact", sans-serif; font-weight:400; letter-spacing:.5px; text-transform:uppercase; }
-  nav { display:flex; justify-content:space-between; align-items:center; padding:18px 28px; background:var(--k); border-bottom:1px solid var(--line); }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:18px 28px; background:var(--k); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:20; }
   nav .logo { color:var(--y); font-size:22px; }
   nav ul { display:flex; gap:28px; list-style:none; margin:0; padding:0; }
   nav a { color:var(--y); text-decoration:none; font-family:"Bungee", sans-serif; font-size:14px; }
