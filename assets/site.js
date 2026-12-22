@@ -75,8 +75,80 @@
     return new Date(iso + 'T00:00:00').toLocaleDateString('es-CR', { day: 'numeric', month: 'long', year: 'numeric' });
   }
 
+  var DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+  var digits = function (v) { return String(v == null ? '' : v).replace(/\D/g, ''); };
+
+  /* The public Planes, Horarios and Contacto sections, built from the data. A section with no data is left out. */
+  function computedBlock(s) {
+    var title = esc(s.title || '');
+    if (s.kind === 'plans') {
+      var plans = s.plans || [];
+      if (!plans.length) return null;
+      return { id: 'planes', html: '<section id="planes"><h2 class="display">' + title + '</h2><div class="plans">' + plans.map(function (p) {
+        return '<div class="plan"><h3>' + esc(p.name) + '</h3><div class="price">' + esc(p.price) + '<small> ' + esc(p.length) + '</small></div></div>';
+      }).join('') + '</div></section>' };
+    }
+    if (s.kind === 'schedule') {
+      var slots = s.schedule || [];
+      if (!slots.length) return null;
+      return { id: 'horarios', html: '<section id="horarios"><h2 class="display">' + title + '</h2><table><tr><th>Día</th><th>Hora</th><th>Clase</th><th>Sala</th></tr>' + slots.map(function (x) {
+        return '<tr><td>' + esc(DAYS[x.weekday - 1] || '') + '</td><td>' + esc(x.start) + '</td><td>' + esc(x.className) + '</td><td>' + esc(x.room) + '</td></tr>';
+      }).join('') + '</table></section>' };
+    }
+    var c = s.contact || {};
+    var lines = [];
+    if (c.address) lines.push(esc(c.address));
+    if (c.phone) lines.push('Teléfono: ' + esc(c.phone));
+    if (c.whatsapp) lines.push('WhatsApp: <a href="https://wa.me/' + esc(digits(c.whatsapp)) + '">' + esc(c.whatsapp) + '</a>');
+    if (c.email) lines.push('<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a>');
+    if (c.hours) lines.push(esc(c.hours));
+    if (c.instagram) lines.push('Instagram: ' + esc(c.instagram));
+    if (c.facebook) lines.push('Facebook: ' + esc(c.facebook));
+    if (!lines.length) return null;
+    return { id: 'contacto', html: '<section id="contacto" class="contact"><h2 class="display">' + title + '</h2><p>' + lines.join('<br>') + '</p></section>' };
+  }
+
+  /*
+   * The home page's layout, the same on every page: the hero (the first heading) and the blocks below it, in order. Each
+   * block has its anchor id, its title (the menu's label) and its html. Used by the home page and by the menu of the blog.
+   */
+  function layoutOf(d) {
+    var hero = null;
+    var blocks = [];
+    (d.sections || []).forEach(function (s) {
+      if (s.kind === 'heading') {
+        if (!hero) { hero = s; return; }
+        blocks.push({ id: s.id, title: s.title, html: '<section id="' + esc(s.id) + '"><h2 class="display">' + esc(s.title) + '</h2><p class="lead">' + esc(s.text) + '</p></section>' });
+        return;
+      }
+      if (s.kind === 'plans' || s.kind === 'schedule' || s.kind === 'contact') {
+        var block = computedBlock(s);
+        if (block) blocks.push({ id: block.id, title: s.title, html: block.html });
+        return;
+      }
+      var entries = (s.collection && s.collection.entries) || [];
+      if (!entries.length) return; // a collection with no entries yet is left out
+      var rows = s.format === 'rows';
+      var cells = entries.map(function (e) {
+        var img = e.image ? '<img src="' + esc(e.image) + '" alt="' + esc(e.title) + '">' : '';
+        if (rows) return '<div class="row">' + img + '<div><h3>' + esc(e.title) + '</h3><p>' + esc(e.text) + '</p></div></div>';
+        return '<div class="cell">' + img + '<h3>' + esc(e.title) + '</h3><p>' + esc(e.text) + '</p></div>';
+      }).join('');
+      blocks.push({ id: s.id, title: s.title, html: '<section id="' + esc(s.id) + '"><h2 class="display">' + esc(s.title) + '</h2><div class="' + (rows ? 'rows' : 'grid') + '">' + cells + '</div></section>' });
+    });
+    return { hero: hero, blocks: blocks };
+  }
+
+  /* The menu's links, the same on every page: the home page's blocks (anchors), the other pages, then the members' sign-in. */
+  function menu(d, prefix) {
+    var items = layoutOf(d).blocks.map(function (b) { return '<li><a href="' + esc(prefix + '#' + b.id) + '">' + esc(b.title) + '</a></li>'; });
+    (d.pages || []).forEach(function (p) { items.push('<li><a href="' + esc(prefix + p.slug.replace(/^\//, '') + '/') + '">' + esc(p.title) + '</a></li>'); });
+    items.push('<li><a href="https://nucleo-fitness.membercamp.com/">Ingreso de socios</a></li>');
+    return items.join('');
+  }
+
   /* The picture's address from the site root, on any page of the site. */
   function src(path) { return path ? base + path : ''; }
 
-  window.NucleoSite = { base: base, esc: esc, load: load, locate: locate, body: body, dateText: dateText, src: src };
+  window.NucleoSite = { base: base, esc: esc, load: load, locate: locate, body: body, dateText: dateText, src: src, layout: layoutOf, menu: menu };
 })();

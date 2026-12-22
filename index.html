@@ -102,45 +102,11 @@
 <script src="assets/site.js"></script>
 <script>
 /*
- * Renders the page from the business's site data (MemberCamp publishes it to data/). data/addresses.json lists each address
- * with the target it shows (draft or live); this address picks its file. ?preview forces the draft. Without a match, a
- * github.io address shows the draft and any other address shows the live site. If the file is missing, the demo stays.
- * Computed sections (plans, schedule, contact) are built from their data items; a section with no items is left out.
+ * Renders the page from the business's site data (MemberCamp publishes it to data/). The layout and the menu come from
+ * assets/site.js, the same as on the blog pages. If the file is missing, the demo stays.
  */
 (function () {
-  var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
-  var digits = function (v) { return String(v == null ? '' : v).replace(/\D/g, ''); };
-
-  /* The public Planes, Horarios and Contacto sections, built from the data. A section with no data is left out. */
-  function computedBlock(s) {
-    var title = esc(s.title || '');
-    if (s.kind === 'plans') {
-      var plans = s.plans || [];
-      if (!plans.length) return null;
-      return { id: 'planes', html: '<section id="planes"><h2 class="display">' + title + '</h2><div class="plans">' + plans.map(function (p) {
-        return '<div class="plan"><h3>' + esc(p.name) + '</h3><div class="price">' + esc(p.price) + '<small> ' + esc(p.length) + '</small></div></div>';
-      }).join('') + '</div></section>' };
-    }
-    if (s.kind === 'schedule') {
-      var slots = s.schedule || [];
-      if (!slots.length) return null;
-      return { id: 'horarios', html: '<section id="horarios"><h2 class="display">' + title + '</h2><table><tr><th>Día</th><th>Hora</th><th>Clase</th><th>Sala</th></tr>' + slots.map(function (x) {
-        return '<tr><td>' + esc(DAYS[x.weekday - 1] || '') + '</td><td>' + esc(x.start) + '</td><td>' + esc(x.className) + '</td><td>' + esc(x.room) + '</td></tr>';
-      }).join('') + '</table></section>' };
-    }
-    var c = s.contact || {};
-    var lines = [];
-    if (c.address) lines.push(esc(c.address));
-    if (c.phone) lines.push('Teléfono: ' + esc(c.phone));
-    if (c.whatsapp) lines.push('WhatsApp: <a href="https://wa.me/' + esc(digits(c.whatsapp)) + '">' + esc(c.whatsapp) + '</a>');
-    if (c.email) lines.push('<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a>');
-    if (c.hours) lines.push(esc(c.hours));
-    if (c.instagram) lines.push('Instagram: ' + esc(c.instagram));
-    if (c.facebook) lines.push('Facebook: ' + esc(c.facebook));
-    if (!lines.length) return null;
-    return { id: 'contacto', html: '<section id="contacto" class="contact"><h2 class="display">' + title + '</h2><p>' + lines.join('<br>') + '</p></section>' };
-  }
+  var NS = window.NucleoSite;
 
   /* The hero's background is a picture or a video chosen in MemberCamp (Plantilla). None means the gradient only. */
   function setHeroBackground(bg) {
@@ -148,55 +114,23 @@
     hero.querySelectorAll('video, .hero-img').forEach(function (el) { el.remove(); });
     if (!bg || !bg.url) return;
     var el = bg.kind === 'video'
-      ? '<video autoplay muted loop playsinline src="' + esc(bg.url) + '"></video>'
-      : '<img class="hero-img" alt="" src="' + esc(bg.url) + '">';
+      ? '<video autoplay muted loop playsinline src="' + NS.esc(bg.url) + '"></video>'
+      : '<img class="hero-img" alt="" src="' + NS.esc(bg.url) + '">';
     hero.insertAdjacentHTML('afterbegin', el);
   }
 
   function render(d) {
-    var main = document.getElementById('site');
-    var nav = [];
-    var heroDone = false;
-    main.innerHTML = '';
-    d.sections.forEach(function (s) {
-      if (s.kind === 'heading') {
-        if (!heroDone) {
-          heroDone = true;
-          document.querySelector('#hero h1').textContent = (s.title || '').replace(/\s+/g, ' ');
-          document.getElementById('hero-text').textContent = s.text || '';
-          setHeroBackground(s.background);
-          return;
-        }
-        main.insertAdjacentHTML('beforeend', '<section id="' + esc(s.id) + '"><h2 class="display">' + esc(s.title) + '</h2><p class="lead">' + esc(s.text) + '</p></section>');
-        nav.push(['#' + s.id, s.title]);
-        return;
-      }
-      if (s.kind === 'plans' || s.kind === 'schedule' || s.kind === 'contact') {
-        var block = computedBlock(s);
-        if (block) {
-          main.insertAdjacentHTML('beforeend', block.html);
-          nav.push(['#' + block.id, s.title]);
-        }
-        return;
-      }
-      var entries = (s.collection && s.collection.entries) || [];
-      if (!entries.length) return; // a collection with no entries yet is left out
-      var rows = s.format === 'rows';
-      var cells = entries.map(function (e) {
-        var img = e.image ? '<img src="' + esc(e.image) + '" alt="' + esc(e.title) + '">' : '';
-        if (rows) return '<div class="row">' + img + '<div><h3>' + esc(e.title) + '</h3><p>' + esc(e.text) + '</p></div></div>';
-        return '<div class="cell">' + img + '<h3>' + esc(e.title) + '</h3><p>' + esc(e.text) + '</p></div>';
-      }).join('');
-      main.insertAdjacentHTML('beforeend', '<section id="' + esc(s.id) + '"><h2 class="display">' + esc(s.title) + '</h2><div class="' + (rows ? 'rows' : 'grid') + '">' + cells + '</div></section>');
-      nav.push(['#' + s.id, s.title]);
-    });
-    (d.pages || []).forEach(function (p) { nav.push([p.slug.replace(/^\//, '') + '/', p.title]); });
-    document.getElementById('nav-links').innerHTML = nav.map(function (n) {
-      return '<li><a href="' + esc(n[0]) + '">' + esc(n[1]) + '</a></li>';
-    }).join('') + '<li><a href="https://nucleo-fitness.membercamp.com/">Ingreso de socios</a></li>';
+    var layout = NS.layout(d);
+    if (layout.hero) {
+      document.querySelector('#hero h1').textContent = (layout.hero.title || '').replace(/\s+/g, ' ');
+      document.getElementById('hero-text').textContent = layout.hero.text || '';
+      setHeroBackground(layout.hero.background);
+    }
+    document.getElementById('site').innerHTML = layout.blocks.map(function (b) { return b.html; }).join('');
+    document.getElementById('nav-links').innerHTML = NS.menu(d, '');
   }
 
-  window.NucleoSite.load().then(function (d) { if (d) render(d); });
+  NS.load().then(function (d) { if (d) render(d); });
 })();
 </script>
 
