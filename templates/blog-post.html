@@ -39,12 +39,15 @@
     var post = here.post;
     var date = NS.dateText(post.date);
     document.title = post.title + ' | Núcleo Fitness';
-    main.innerHTML = '<p><a href="../">' + NS.esc(here.page.title) + '</a></p>' +
+    // One column for the whole post: the back link, title, date, picture, intro and body share its edges.
+    main.innerHTML = '<article class="post-column">' +
+      '<p class="back"><a href="../">&larr; ' + NS.esc(here.page.title) + '</a></p>' +
       '<div class="post-head"><h1 class="display">' + NS.esc(post.title) + '</h1>' +
-      (date ? '<p class="lead">' + NS.esc(date) + '</p>' : '') + '</div>' +
+      (date ? '<p class="post-date">' + NS.esc(date) + '</p>' : '') + '</div>' +
       (post.image ? '<img class="post-image" src="' + NS.esc(NS.src(post.image)) + '" alt="">' : '') +
       (post.text ? '<p class="lead">' + NS.esc(post.text) + '</p>' : '') +
-      '<div class="post-body">' + NS.body(post.body) + '</div>';
+      '<div class="post-body">' + NS.body(post.body) + '</div>' +
+      '</article>';
   });
 })();
 </script>
