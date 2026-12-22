@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog | Núcleo Fitness</title>
+<meta name="description" content="Novedades de Núcleo Fitness, gimnasio en Escazú, Costa Rica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{base}}assets/site.css">
+</head>
+<body>
+
+<nav>
+  <a class="logo display" href="{{base}}" style="text-decoration:none">Núcleo Fitness</a>
+  <ul id="nav-links"></ul>
+</nav>
+
+<main class="blog-main">
+  <h1 class="display" id="page-title"></h1>
+  <div class="grid" id="posts"></div>
+  <p class="lead" id="empty" hidden>Todavía no hay entradas publicadas.</p>
+</main>
+
+<footer>Núcleo Fitness</footer>
+
+<script>window.NUCLEO_BASE = "{{base}}";</script>
+<script src="{{base}}assets/site.js"></script>
+<script>
+/* The blog's list: its title and its posts, newest first (the data is already in that order). */
+(function () {
+  var NS = window.NucleoSite;
+  NS.load().then(function (d) {
+    if (!d) return;
+    var here = NS.locate(d);
+    var page = here && here.page;
+    if (!page) return;
+    document.title = page.title + ' | Núcleo Fitness';
+    document.getElementById('page-title').textContent = page.title;
+    document.getElementById('nav-links').innerHTML = [['', 'Inicio']].concat((d.pages || []).map(function (p) {
+      return [p.slug.replace(/^\//, '') + '/', p.title];
+    })).map(function (n) {
+      return '<li><a href="' + NS.esc(NS.base + n[0]) + '">' + NS.esc(n[1]) + '</a></li>';
+    }).join('') + '<li><a href="https://nucleo-fitness.membercamp.com/">Ingreso de socios</a></li>';
+    var posts = page.posts || [];
+    if (!posts.length) { document.getElementById('empty').hidden = false; return; }
+    document.getElementById('posts').innerHTML = posts.map(function (p) {
+      var img = p.image ? '<img src="' + NS.esc(NS.src(p.image)) + '" alt="">' : '';
+      var date = NS.dateText(p.date);
+      return '<a class="cell card" href="' + NS.esc(p.slug) + '/">' + img + '<h3>' + NS.esc(p.title) + '</h3>' +
+        (date ? '<p class="lead">' + NS.esc(date) + '</p>' : '') + '<p>' + NS.esc(p.text) + '</p></a>';
+    }).join('');
+  });
+})();
+</script>
+
+</body>
+</html>
