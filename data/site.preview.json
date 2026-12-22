@@ -1,12 +1,16 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-22T13:59:38.971Z",
+  "publishedAt": "2026-12-22T22:04:33.140Z",
   "sections": [
     {
       "id": "01a29e07-5338-7028-89f8-43a1e03a849c",
       "kind": "heading",
       "title": "Ganá fuerza!",
-      "text": "Entrenamiento de fuerza, híbrido y desarrollo muscular."
+      "text": "Entrenamiento de fuerza, híbrido y desarrollo muscular.",
+      "background": {
+        "url": "assets/media/01a29bb4-a053-7035-a760-3597272b01c3.jpg",
+        "kind": "picture"
+      }
     },
     {
       "id": "01a29e07-dacf-7064-8600-3bb4c716685f",
@@ -356,6 +360,12 @@
         "hours": "Lunes a viernes 6:00–20:00\nSábado 8:00–12:00\nDomingo cerrado",
         "instagram": "@nucleofitness"
       }
+    },
+    {
+      "id": "01a29e1d-2e5c-704f-b2ff-ad03879f3200",
+      "kind": "plans",
+      "title": "",
+      "plans": []
     }
   ],
   "pages": [
