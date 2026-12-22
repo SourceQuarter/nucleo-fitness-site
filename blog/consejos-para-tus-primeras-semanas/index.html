@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog | Núcleo Fitness</title>
+<meta name="description" content="Novedades de Núcleo Fitness, gimnasio en Escazú, Costa Rica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+
+<nav>
+  <a class="logo display" href="../../" style="text-decoration:none">Núcleo Fitness</a>
+  <ul id="nav-links"></ul>
+</nav>
+
+<main class="blog-main" id="post"></main>
+
+<footer>Núcleo Fitness</footer>
+
+<script>window.NUCLEO_BASE = "../../";</script>
+<script src="../../assets/site.js"></script>
+<script>
+/* One post: its title, date, picture, text and body. The post is found by its path (blog/<post>/). */
+(function () {
+  var NS = window.NucleoSite;
+  var main = document.getElementById('post');
+  NS.load().then(function (d) {
+    if (!d) { main.innerHTML = '<p class="lead">Esta entrada no está disponible.</p>'; return; }
+    document.getElementById('nav-links').innerHTML = [['', 'Inicio']].concat((d.pages || []).map(function (p) {
+      return [p.slug.replace(/^\//, '') + '/', p.title];
+    })).map(function (n) {
+      return '<li><a href="' + NS.esc(NS.base + n[0]) + '">' + NS.esc(n[1]) + '</a></li>';
+    }).join('') + '<li><a href="https://nucleo-fitness.membercamp.com/">Ingreso de socios</a></li>';
+    var here = NS.locate(d);
+    if (!here || !here.post) { main.innerHTML = '<p class="lead">Esta entrada ya no existe.</p>'; return; }
+    var post = here.post;
+    var date = NS.dateText(post.date);
+    document.title = post.title + ' | Núcleo Fitness';
+    main.innerHTML = '<p><a href="../">' + NS.esc(here.page.title) + '</a></p>' +
+      '<div class="post-head"><h1 class="display">' + NS.esc(post.title) + '</h1>' +
+      (date ? '<p class="lead">' + NS.esc(date) + '</p>' : '') + '</div>' +
+      (post.image ? '<img class="post-image" src="' + NS.esc(NS.src(post.image)) + '" alt="">' : '') +
+      (post.text ? '<p class="lead">' + NS.esc(post.text) + '</p>' : '') +
+      '<div class="post-body">' + NS.body(post.body) + '</div>';
+  });
+})();
+</script>
+
+</body>
+</html>
