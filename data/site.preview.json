@@ -1,38 +1,34 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-21T22:03:02.665Z",
+  "publishedAt": "2026-12-22T00:33:42.869Z",
   "sections": [
     {
       "id": "hero",
       "kind": "heading",
-      "title": "Entrená sin excusas!2",
-      "text": "Fuerza, acondicionamiento y clases grupales con coaches que te acompañan en cada sesión.",
-      "background": {
-        "url": "assets/media/01a29874-22d1-701a-8885-b1d9be547c2d.mp4",
-        "kind": "video"
-      }
+      "title": "Ganá fuerza!",
+      "text": "Entrenamiento de fuerza, híbrido y desarrollo muscular."
     },
     {
       "id": "services",
       "kind": "serviceCards",
-      "title": "Clases",
+      "title": "Nuestros servicios",
       "format": "cards",
       "collection": {
-        "id": "01a295f5-9ce5-7008-b3d2-b2402a7db41d",
+        "id": "01a29a3a-084b-705a-8df0-121c54c01487",
         "name": "Servicios",
         "entries": [
           {
-            "id": "01a295f6-203e-7076-9ed7-20750d2ddf1a",
+            "id": "01a29a3a-67cc-7055-9fd8-169ac76c3c26",
             "title": "Functional Training",
             "text": "Circuitos de alta intensidad para mejorar resistencia y movilidad."
           },
           {
-            "id": "01a295f6-9f1f-704b-89bb-1fe0f5085774",
+            "id": "01a29a3a-acd6-706b-895e-b15486b70cf2",
             "title": "Open gym",
             "text": "Entrenamiento libre en sala, con horarios fijos cada día."
           },
           {
-            "id": "01a295f7-71d8-7068-872c-9cbb40872da8",
+            "id": "01a29a3a-ead0-707c-bab4-3a5a1914c6b8",
             "title": "Sesiones personales",
             "text": "Sesiones uno a uno con un coach, incluidas en el pack de 4 sesiones."
           }
@@ -40,39 +36,16 @@
       }
     },
     {
-      "id": "01a29a9d-5b9a-7042-8ba6-7fb05988cfaf",
-      "kind": "serviceCards",
-      "title": "Coaches",
-      "format": "cards",
-      "collection": {
-        "id": "01a29a9c-fef4-7070-8c1d-12085ad007d9",
-        "name": "Coaches",
-        "entries": [
-          {
-            "id": "01a29a9f-2fcc-7079-8851-5847a76b245d",
-            "title": "Coach Ana",
-            "text": "Fuerza y técnica"
-          },
-          {
-            "id": "01a29a9f-615e-704a-a2c1-9e411064bca7",
-            "title": "Coach Diego",
-            "text": "Funcional y Hyrox"
-          }
-        ]
-      }
+      "id": "approach",
+      "kind": "featureRows",
+      "title": "Nuestro enfoque de entrenamiento",
+      "format": "rows"
     },
     {
       "id": "plans",
       "kind": "plans",
       "title": "Planes",
-      "plans": [
-        {
-          "id": "01a25d0b-4f88-7016-83ac-bda8e9e2938c",
-          "name": "Open gym 3 por semana",
-          "price": "₡15 000",
-          "length": "/mes"
-        }
-      ]
+      "plans": []
     },
     {
       "id": "schedule",
@@ -88,7 +61,7 @@
           "room": ""
         },
         {
-          "id": "01a2961d-39be-703e-bb40-6327b6791ca3",
+          "id": "01a25d0b-4f88-7021-8a13-169f9d47ef6f",
           "weekday": 1,
           "start": "07:15",
           "className": "Functional Training",
