@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-22T12:15:34.933Z",
+  "publishedAt": "2026-12-22T13:59:38.971Z",
   "sections": [
     {
-      "id": "hero",
+      "id": "01a29e07-5338-7028-89f8-43a1e03a849c",
       "kind": "heading",
       "title": "Ganá fuerza!",
       "text": "Entrenamiento de fuerza, híbrido y desarrollo muscular."
     },
     {
-      "id": "services",
+      "id": "01a29e07-dacf-7064-8600-3bb4c716685f",
       "kind": "serviceCards",
       "title": "Nuestros servicios",
       "format": "cards",
@@ -36,19 +36,13 @@
       }
     },
     {
-      "id": "approach",
-      "kind": "featureRows",
-      "title": "Nuestro enfoque de entrenamiento",
-      "format": "rows"
-    },
-    {
-      "id": "plans",
+      "id": "01a29de8-9f59-7039-a217-27b444828dd6",
       "kind": "plans",
       "title": "Planes",
       "plans": []
     },
     {
-      "id": "schedule",
+      "id": "01a29de8-9f59-703a-984a-ab249b5dce63",
       "kind": "schedule",
       "title": "Horarios",
       "schedule": [
@@ -351,7 +345,7 @@
       ]
     },
     {
-      "id": "contact",
+      "id": "01a29de8-9f59-703b-8a3b-fc9fa6b0735d",
       "kind": "contact",
       "title": "Contacto",
       "contact": {
@@ -366,7 +360,7 @@
   ],
   "pages": [
     {
-      "id": "01a29b96-97d6-7061-b472-2cc42be0b5af",
+      "id": "01a29de8-9f45-7057-9bd6-b426440f34e6",
       "slug": "/blog",
       "title": "Blog",
       "posts": [
