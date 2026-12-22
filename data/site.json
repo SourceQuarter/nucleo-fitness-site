@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-22T03:30:30.549Z",
+  "publishedAt": "2026-12-22T11:13:20.013Z",
   "sections": [
     {
       "id": "hero",
@@ -381,7 +381,7 @@
               "children": [
                 {
                   "kind": "text",
-                  "text": "Bienvenidos a Núcleo Fitness."
+                  "text": "Bienvenidos a Núcleo Fitness. Este blog es un lugar para compartir lo que pasa en el gimnasio, ideas para entrenar mejor y avisos sobre nuestras clases."
                 }
               ]
             },
@@ -390,20 +390,7 @@
               "children": [
                 {
                   "kind": "text",
-                  "text": "En este blog publicaremos "
-                },
-                {
-                  "kind": "strong",
-                  "children": [
-                    {
-                      "kind": "text",
-                      "text": "novedades"
-                    }
-                  ]
-                },
-                {
-                  "kind": "text",
-                  "text": ", consejos de entrenamiento y avisos sobre nuestras clases."
+                  "text": "En este blog vas a encontrar:"
                 }
               ]
             },
@@ -413,21 +400,48 @@
                 [
                   {
                     "kind": "text",
-                    "text": "Novedades del gimnasio"
+                    "text": "Novedades del gimnasio, como nuevas clases, cambios de horario o actividades especiales."
                   }
                 ],
                 [
                   {
                     "kind": "text",
-                    "text": "Consejos para entrenar"
+                    "text": "Consejos para entrenar, sobre técnica, descanso y hábitos básicos."
                   }
                 ],
                 [
                   {
                     "kind": "text",
-                    "text": "Avisos de horarios"
+                    "text": "Avisos de horarios, para que sepas cuándo hay cambios y cómo ajustar tu semana."
                   }
                 ]
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Queremos que sea una fuente útil y no solo un tablero de anuncios. Por eso escribimos sobre cosas que de verdad ayudan a entrenar: cómo calentar, cómo elegir una carga, cómo recuperarte después de una semana intensa y cómo mantener la constancia cuando la rutina se vuelve pesada."
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Si tenés una pregunta sobre algún ejercicio o sobre cómo empezar, escribinos o preguntá a tu coach en la próxima sesión. Muchas de las ideas de este blog nacen de esas preguntas."
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Gracias por acompañarnos. Nos vemos en el gimnasio."
+                }
               ]
             }
           ]
@@ -444,7 +458,34 @@
               "children": [
                 {
                   "kind": "text",
-                  "text": "Empezar bien es más fácil de lo que parece."
+                  "text": "Empezar a entrenar puede dar un poco de miedo. Hay máquinas, pesas, términos que no conocés y gente que parece saber exactamente qué hace. Pero casi todos los que hoy entrenan con constancia empezaron igual que vos, con dudas y poca experiencia. Lo importante es empezar con un plan simple y darle tiempo a tu cuerpo para adaptarse."
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Las primeras semanas no buscan resultados espectaculares. Buscan que aprendas a moverte bien, que tu cuerpo se acostumbre al esfuerzo y que vengas al gimnasio de forma regular. Si lográs eso, lo demás llega solo."
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Antes de tu primera sesión"
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Unas cuantas cosas te van a facilitar la entrada:"
                 }
               ]
             },
@@ -454,21 +495,125 @@
                 [
                   {
                     "kind": "text",
-                    "text": "Llega con tiempo para calentar"
+                    "text": "Llega con tiempo para calentar y conocer el lugar."
                   }
                 ],
                 [
                   {
                     "kind": "text",
-                    "text": "Elige una carga que te permita hacer el ejercicio con buena técnica"
+                    "text": "Usa ropa cómoda, calzado firme y lleva una botella de agua."
                   }
                 ],
                 [
                   {
                     "kind": "text",
-                    "text": "Pregunta a tu coach cuando tengas dudas"
+                    "text": "Duerme bien la noche anterior. Un buen descanso mejora la técnica y la energía."
                   }
                 ]
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Cómo se siente la primera semana"
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Es normal tener algo de agujetas en los días siguientes. Significa que tu cuerpo está respondiendo al trabajo nuevo, y suele mejorar en pocos días. Si sentís dolor agudo, mareo o algo que te preocupa, detené el ejercicio y avisá a tu coach antes de seguir."
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Técnica antes que peso"
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "La carga es lo que más tienta a los principiantes y lo que más lesiones causa. Empezá con un peso que te permita hacer cada repetición con control. Si al final de la serie la técnica se rompe, bajá el peso. Ganar fuerza con buena forma es más rápido de lo que parece."
+                }
+              ]
+            },
+            {
+              "kind": "ul",
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "Mantené la espalda neutra y el abdomen activo."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Controlá la bajada tanto como la subida."
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Respirá en cada repetición y no aguantes la respiración."
+                  }
+                ]
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Pregunta sin pena"
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Tus coaches están para explicarte cada ejercicio, corregir tu postura y ajustar tu plan. Ninguna pregunta es tonta. Preguntar temprano te evita errores que luego cuestan semanas."
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Un plan simple para empezar"
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "No hace falta entrenar todos los días. Para la mayoría de personas, tres sesiones a la semana con ejercicios básicos (sentadilla, bisagra de cadera, empuje, jalón y trabajo de core) son suficientes para avanzar."
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Nos vemos en el gimnasio. El primer paso es el más importante, y ya lo diste al leer esto."
+                }
               ]
             }
           ]
@@ -485,7 +630,97 @@
               "children": [
                 {
                   "kind": "text",
-                  "text": "La constancia importa más que la intensidad."
+                  "text": "La constancia importa más que la intensidad. Una persona que viene tres veces por semana durante un año avanza mucho más que alguien que entrena muy fuerte una semana y desaparece la siguiente. Estos consejos te ayudan a mantener el ritmo cuando la motivación baja."
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Fijá días y horas fijas"
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Elegí dos o tres días y una hora que puedas sostener aunque tengas una semana complicada. Ponelo en el calendario como una cita importante. Cuando el entrenamiento tiene un lugar fijo en tu semana, dejás de decidir cada día si vas o no."
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Anotá cómo te sentís"
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Un cuaderno o una nota en el celular sirve para registrar qué hiciste, cuánto peso usaste y cómo te sentiste. Después de unas semanas vas a ver tu progreso con claridad, aunque en el día a día parezca que no cambia nada. También te ayuda a detectar si algo no va bien, como un dolor que no se va o un cansancio excesivo."
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Descansá bien"
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Dormir también es entrenar. Durante el descanso el cuerpo repara los músculos y fija lo que aprendió en el gimnasio. Intentá dormir entre siete y nueve horas. Si tenés días de mucho cansancio, reducí la intensidad en vez de saltarte todo el entrenamiento."
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Es normal tener días malos"
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Algunas sesiones van a salir peor de lo que esperabas. Eso le pasa a todo el mundo y no quiere decir que estés fracasando. Lo que cuenta es volver en la siguiente sesión. Un día flojo seguido de un día normal no afecta tu progreso."
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Metas pequeñas y claras"
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "En lugar de \"quiero bajar de peso\" o \"quiero ponerme fuerte\", elegí metas que puedas medir cada semana. Por ejemplo: venir a cuatro sesiones este mes, sumar un poco de peso en un ejercicio o aprender una técnica nueva. Cada meta cumplida te da una razón para seguir."
                 }
               ]
             },
@@ -495,21 +730,39 @@
                 [
                   {
                     "kind": "text",
-                    "text": "Fija días y horas fijas para venir"
+                    "text": "Vení al menos tres veces por semana durante el primer mes."
                   }
                 ],
                 [
                   {
                     "kind": "text",
-                    "text": "Anota cómo te sientes después de cada sesión"
+                    "text": "Registrás tus sesiones, aunque sea en una nota."
                   }
                 ],
                 [
                   {
                     "kind": "text",
-                    "text": "Descansa bien: dormir también es entrenar"
+                    "text": "Dormís lo suficiente y tomás agua durante el día."
                   }
                 ]
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Pedí ayuda cuando la necesites"
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Si sentís que estás estancado o no sabés cómo seguir, hablá con tu coach. Puede ajustar tu plan, cambiar ejercicios o explicarte mejor algo que no te queda claro. Pedir ayuda es parte del proceso y hace que la constancia se vuelva un hábito."
+                }
               ]
             }
           ]
