@@ -167,7 +167,7 @@
     if (params.has('preview')) return 'data/site.preview.json';
     var hit = null;
     (Array.isArray(map) ? map : []).forEach(function (e) {
-      if (hit || !e || !e.address) return;
+      if (hit || !e || !e.address || !e.target) return;
       var a = String(e.address).replace(/^https?:\/\//i, '');
       if (a.indexOf('/') === -1) a += '/';
       if (a.replace(/\/?$/, '/') === here) hit = e;
