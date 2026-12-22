@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-22T00:33:42.869Z",
+  "publishedAt": "2026-12-22T02:51:00.491Z",
   "sections": [
     {
       "id": "hero",
@@ -362,6 +362,157 @@
         "hours": "Lunes a viernes 6:00–20:00\nSábado 8:00–12:00\nDomingo cerrado",
         "instagram": "@nucleofitness"
       }
+    }
+  ],
+  "pages": [
+    {
+      "id": "01a29b96-97d6-7061-b472-2cc42be0b5af",
+      "slug": "/blog",
+      "title": "Blog",
+      "posts": [
+        {
+          "slug": "bienvenidos-al-blog",
+          "title": "Bienvenidos al blog",
+          "date": "2026-12-22",
+          "text": "Novedades del gimnasio, consejos de entrenamiento y avisos sobre nuestras clases.",
+          "body": [
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Bienvenidos a Núcleo Fitness."
+                }
+              ]
+            },
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "En este blog publicaremos "
+                },
+                {
+                  "kind": "strong",
+                  "children": [
+                    {
+                      "kind": "text",
+                      "text": "novedades"
+                    }
+                  ]
+                },
+                {
+                  "kind": "text",
+                  "text": ", consejos de entrenamiento y avisos sobre nuestras clases."
+                }
+              ]
+            },
+            {
+              "kind": "ul",
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "Novedades del gimnasio"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Consejos para entrenar"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Avisos de horarios"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "como-empezar-a-entrenar",
+          "title": "Cómo empezar a entrenar",
+          "date": "2026-12-18",
+          "text": "Algunas ideas para dar tus primeros pasos con seguridad.",
+          "body": [
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "Empezar bien es más fácil de lo que parece."
+                }
+              ]
+            },
+            {
+              "kind": "ul",
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "Llega con tiempo para calentar"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Elige una carga que te permita hacer el ejercicio con buena técnica"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Pregunta a tu coach cuando tengas dudas"
+                  }
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "slug": "consejos-para-tus-primeras-semanas",
+          "title": "Consejos para tus primeras semanas",
+          "date": "2026-12-10",
+          "text": "Cosas simples que ayudan a mantener la constancia en tus primeras semanas.",
+          "body": [
+            {
+              "kind": "p",
+              "children": [
+                {
+                  "kind": "text",
+                  "text": "La constancia importa más que la intensidad."
+                }
+              ]
+            },
+            {
+              "kind": "ul",
+              "items": [
+                [
+                  {
+                    "kind": "text",
+                    "text": "Fija días y horas fijas para venir"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Anota cómo te sientes después de cada sesión"
+                  }
+                ],
+                [
+                  {
+                    "kind": "text",
+                    "text": "Descansa bien: dormir también es entrenar"
+                  }
+                ]
+              ]
+            }
+          ]
+        }
+      ]
     }
   ]
 }
