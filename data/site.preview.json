@@ -1,17 +1,7 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-22T22:27:29.019Z",
+  "publishedAt": "2026-12-24T16:13:09.206Z",
   "sections": [
-    {
-      "id": "01a29e07-5338-7028-89f8-43a1e03a849c",
-      "kind": "heading",
-      "title": "Ganá fuerza!",
-      "text": "Entrenamiento de fuerza, híbrido y desarrollo muscular.",
-      "background": {
-        "url": "assets/media/01a29fdb-f570-705b-846c-b9d466a1d884.mp4",
-        "kind": "video"
-      }
-    },
     {
       "id": "01a29e07-dacf-7064-8600-3bb4c716685f",
       "kind": "serviceCards",
@@ -40,6 +30,16 @@
       }
     },
     {
+      "id": "01a29e07-5338-7028-89f8-43a1e03a849c",
+      "kind": "heading",
+      "title": "Ganá fuerza!",
+      "text": "Entrenamiento de fuerza, híbrido y desarrollo muscular.",
+      "background": {
+        "url": "assets/media/01a29fdb-f570-705b-846c-b9d466a1d884.mp4",
+        "kind": "video"
+      }
+    },
+    {
       "id": "01a29de8-9f59-7039-a217-27b444828dd6",
       "kind": "plans",
       "title": "Planes",
@@ -51,7 +51,7 @@
       "title": "Horarios",
       "schedule": [
         {
-          "id": "01a25d0b-4f88-7020-953d-0a0624d3d6fb",
+          "id": "01a2a8aa-b043-707c-a3c9-3bcde8a6e056",
           "weekday": 1,
           "start": "06:00",
           "className": "Functional Training",
@@ -360,12 +360,6 @@
         "hours": "Lunes a viernes 6:00–20:00\nSábado 8:00–12:00\nDomingo cerrado",
         "instagram": "@nucleofitness"
       }
-    },
-    {
-      "id": "01a29e1d-2e5c-704f-b2ff-ad03879f3200",
-      "kind": "plans",
-      "title": "",
-      "plans": []
     }
   ],
   "pages": [
@@ -773,5 +767,6 @@
         }
       ]
     }
-  ]
+  ],
+  "contentPages": []
 }
