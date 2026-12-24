@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-24T18:01:57.451Z",
+  "publishedAt": "2026-12-24T18:08:56.598Z",
   "sections": [
     {
       "id": "01a29e07-dacf-7064-8600-3bb4c716685f",
@@ -25,6 +25,11 @@
             "id": "01a2a936-d3d2-705b-8dcf-2d2432f916b7",
             "title": "Yoga restaurativo",
             "text": "Estiramientos y respiración guiada para recuperarte después de entrenar."
+          },
+          {
+            "id": "01a2a93d-8eed-7066-a484-dc5df8aa7a72",
+            "title": "Yoga restaurativo",
+            "text": "Estiramientos suaves y respiración guiada para recuperarte después de entrenar. Trabajamos la movilidad de cadera, hombros y columna con un ritmo pausado, para que el cuerpo baje la tensión y vuelvas a casa con mejor descanso. Clases de 45 minutos, apto para todos los niveles."
           }
         ]
       }
