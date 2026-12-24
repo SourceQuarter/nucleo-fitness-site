@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-24T18:12:37.608Z",
+  "publishedAt": "2026-12-24T18:20:33.227Z",
   "sections": [
     {
       "id": "01a29e07-dacf-7064-8600-3bb4c716685f",
@@ -22,11 +22,6 @@
             "text": "Entrenamiento libre en sala, con horarios fijos cada día. Sin cita previa."
           },
           {
-            "id": "01a2a936-d3d2-705b-8dcf-2d2432f916b7",
-            "title": "Yoga restaurativo",
-            "text": "Estiramientos y respiración guiada para recuperarte después de entrenar. Reserva con 10 minutos de anticipación."
-          },
-          {
             "id": "01a2a93d-8eed-7066-a484-dc5df8aa7a72",
             "title": "Yoga restaurativo",
             "text": "Estiramientos suaves y respiración guiada para recuperarte después de entrenar. Trabajamos la movilidad de cadera, hombro Cupo limitado. Reserva con 10 minutos de anticipación.s y columna con un ritmo pausado, para que el cuerpo baje la tensión y vuelvas a casa con mejor descanso. Clases de 45 minutos, apto para todos los niveles."
@@ -37,8 +32,8 @@
     {
       "id": "01a29e07-5338-7028-89f8-43a1e03a849c",
       "kind": "heading",
-      "title": "Ganá fuerza hoy!",
-      "text": "Entrenamiento de fuerza, híbrido y desarrollo muscular. Empezá hoy.",
+      "title": "Entrená hoy",
+      "text": "Fuerza, híbrido y movilidad para todos los niveles. Empezá esta semana.",
       "background": {
         "url": "assets/media/01a29fdb-f570-705b-846c-b9d466a1d884.mp4",
         "kind": "video"
@@ -773,5 +768,25 @@
       ]
     }
   ],
-  "contentPages": []
+  "contentPages": [
+    {
+      "id": "01a2a946-2cad-7026-9780-a1f3fa5920b1",
+      "slug": "/precios",
+      "title": "Precios",
+      "sections": [
+        {
+          "id": "01a2a946-602b-7022-a4bb-63155b2b3a9f",
+          "kind": "heading",
+          "title": "",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "id": "01a2a946-d769-7070-9a19-fe210b108a91",
+      "slug": "/preguntas",
+      "title": "Preguntas frecuentes",
+      "sections": []
+    }
+  ]
 }
