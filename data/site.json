@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "publishedAt": "2026-12-24T17:24:02.215Z",
+  "publishedAt": "2026-12-24T17:33:11.004Z",
   "sections": [
     {
       "id": "01a29e07-dacf-7064-8600-3bb4c716685f",
@@ -19,7 +19,7 @@
           {
             "id": "01a29a3a-acd6-706b-895e-b15486b70cf2",
             "title": "Open gym",
-            "text": "Entrenamiento libre en sala, con horarios fijos cada día."
+            "text": "Entrenamiento libre en sala, con horarios fijos cada día. Sin cita previa."
           },
           {
             "id": "01a29a3a-ead0-707c-bab4-3a5a1914c6b8",
@@ -33,7 +33,7 @@
       "id": "01a29e07-5338-7028-89f8-43a1e03a849c",
       "kind": "heading",
       "title": "Ganá fuerza hoy!",
-      "text": "Entrenamiento de fuerza, híbrido y desarrollo muscular.",
+      "text": "Entrenamiento de fuerza, híbrido y desarrollo muscular. Empezá hoy.",
       "background": {
         "url": "assets/media/01a29fdb-f570-705b-846c-b9d466a1d884.mp4",
         "kind": "video"
